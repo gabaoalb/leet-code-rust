@@ -6,3 +6,4 @@ This repository contains solutions to various LeetCode problems implemented in R
 | # | Problem | Difficulty | Solution |
 |---|----------|------------|---------|
 | 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | Easy | [Code](https://github.com/gabaoalb/leet-code-rust/src/problems/two-sum.rs) |
+| 217 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) | Easy | [Code](https://github.com/gabaoalb/leet-code-rust/src/problems/contains-duplicate.rs) |
