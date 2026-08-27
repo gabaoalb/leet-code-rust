@@ -6,14 +6,13 @@ impl Solution {
     /// Brute force solution
     pub fn contains_duplicate_brute_force(nums: Vec<i32>) -> bool {
         for i in 0..nums.len() {
-            for j in (i + 1)..nums.len() {
+            for j in i + 1..nums.len() {
                 if nums[i] == nums[j] {
-                    return false;
+                    return true;
                 }
             }
         }
-
-        true
+        false
     }
 
     /// Sort solution
