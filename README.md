@@ -6,6 +6,7 @@ This repository contains solutions to various LeetCode problems implemented in R
 | # | Problem | Difficulty | Solution |
 |---|----------|------------|---------|
 | 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | Easy | [Code](src/problems/two_sum.rs) |
+| 49 | [Group Anagrams](https://leetcode.com/problems/group-anagrams/) | Medium | [Code](src/problems/group_anagrams.rs) |
 | 121 | [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) | Easy | [Code](src/problems/best_time_to_buy_and_sell_stock.rs) |
 | 217 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) | Easy | [Code](src/problems/contains_duplicate.rs) |
 | 242 | [Valid Anagram](https://leetcode.com/problems/valid-anagram/) | Easy | [Code](src/problems/valid_anagram.rs) |
