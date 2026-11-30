@@ -3,7 +3,9 @@ use std::collections::HashMap;
 pub struct Solution;
 
 impl Solution {
-    /// Sorting-based solution to group anagrams together.
+    /// Groups anagrams by using each string's sorted characters as the map key.
+    ///
+    /// For n strings of maximum length k, expected time is O(n (1 + k log(k + 1))).
     pub fn group_anagrams_sorting(strs: Vec<String>) -> Vec<Vec<String>> {
         let mut map: HashMap<Vec<char>, Vec<String>> = HashMap::new();
         for s in strs {
@@ -14,7 +16,15 @@ impl Solution {
         map.into_values().collect()
     }
 
-    /// HashTable-based solution to group anagrams together.
+    /// Groups anagrams by counting the 26 lowercase English letters.
+    ///
+    /// Each count fits in a u8 because the problem limits strings to 100 bytes.
+    /// For n strings of maximum length k, expected time is O(n (1 + k)).
+    pub fn group_anagrams(strs: Vec<String>) -> Vec<Vec<String>> {
+        Self::group_anagrams_hash_table(strs)
+    }
+
+    /// Groups anagrams by counting lowercase English letters.
     pub fn group_anagrams_hash_table(strs: Vec<String>) -> Vec<Vec<String>> {
         let mut map: HashMap<[u8; 26], Vec<String>> = HashMap::new();
         for s in strs {

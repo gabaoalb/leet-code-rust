@@ -37,3 +37,11 @@ fn case_3() {
         normalized(vec![vec_of_strings!["a"]])
     );
 }
+
+#[test]
+fn groups_duplicate_strings() {
+    assert_eq!(
+        normalized(Solution::group_anagrams(vec_of_strings!["a", "a", "b"])),
+        normalized(vec![vec_of_strings!["a", "a"], vec_of_strings!["b"]])
+    );
+}
