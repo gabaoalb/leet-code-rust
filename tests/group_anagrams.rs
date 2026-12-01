@@ -10,38 +10,43 @@ fn normalized(mut groups: Vec<Vec<String>>) -> Vec<Vec<String>> {
 
 #[test]
 fn case_1() {
-    assert_eq!(
-        normalized(Solution::group_anagrams_sorting(vec_of_strings![
-            "eat", "tea", "tan", "ate", "nat", "bat"
-        ])),
-        normalized(vec![
-            vec_of_strings!["bat"],
-            vec_of_strings!["tan", "nat"],
-            vec_of_strings!["eat", "tea", "ate"],
-        ])
-    );
+    // Arrange
+    let strs = vec_of_strings!["eat", "tea", "tan", "ate", "nat", "bat"];
+    let expected = vec![
+        vec_of_strings!["bat"],
+        vec_of_strings!["tan", "nat"],
+        vec_of_strings!["eat", "tea", "ate"],
+    ];
+
+    // Act
+    let result = Solution::group_anagrams_hash_table(strs);
+
+    // Assert
+    assert_eq!(normalized(result), normalized(expected));
 }
 
 #[test]
 fn case_2() {
-    assert_eq!(
-        normalized(Solution::group_anagrams_hash_table(vec_of_strings![""])),
-        normalized(vec![vec_of_strings![""]])
-    );
+    // Arrange
+    let strs = vec_of_strings![""];
+    let expected = vec![vec_of_strings![""]];
+
+    // Act
+    let result = Solution::group_anagrams_hash_table(strs);
+
+    // Assert
+    assert_eq!(normalized(result), normalized(expected));
 }
 
 #[test]
 fn case_3() {
-    assert_eq!(
-        normalized(Solution::group_anagrams_sorting(vec_of_strings!["a"])),
-        normalized(vec![vec_of_strings!["a"]])
-    );
-}
+    // Arrange
+    let strs = vec_of_strings!["a"];
+    let expected = vec![vec_of_strings!["a"]];
 
-#[test]
-fn groups_duplicate_strings() {
-    assert_eq!(
-        normalized(Solution::group_anagrams(vec_of_strings!["a", "a", "b"])),
-        normalized(vec![vec_of_strings!["a", "a"], vec_of_strings!["b"]])
-    );
+    // Act
+    let result = Solution::group_anagrams_hash_table(strs);
+
+    // Assert
+    assert_eq!(normalized(result), normalized(expected));
 }

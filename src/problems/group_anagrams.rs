@@ -3,9 +3,11 @@ use std::collections::HashMap;
 pub struct Solution;
 
 impl Solution {
-    /// Groups anagrams by using each string's sorted characters as the map key.
+    /// Groups anagrams by sorting each string's characters and using them as the map key.
     ///
-    /// For n strings of maximum length k, expected time is O(n (1 + k log(k + 1))).
+    /// Expected time is O(n · (1 + k log(k + 1))), where n is the number of strings
+    /// and k is the maximum string length in characters.
+    /// Auxiliary space is O(n · (1 + k)) for the map and its sorted keys.
     pub fn group_anagrams_sorting(strs: Vec<String>) -> Vec<Vec<String>> {
         let mut map: HashMap<Vec<char>, Vec<String>> = HashMap::new();
         for s in strs {
@@ -16,15 +18,11 @@ impl Solution {
         map.into_values().collect()
     }
 
-    /// Groups anagrams by counting the 26 lowercase English letters.
+    /// Groups anagrams by using each string's counts of the 26 lowercase English letters as the map key.
     ///
-    /// Each count fits in a u8 because the problem limits strings to 100 bytes.
-    /// For n strings of maximum length k, expected time is O(n (1 + k)).
-    pub fn group_anagrams(strs: Vec<String>) -> Vec<Vec<String>> {
-        Self::group_anagrams_hash_table(strs)
-    }
-
-    /// Groups anagrams by counting lowercase English letters.
+    /// Expected time is O(n · (1 + k)), where n is the number of strings and k is the maximum string length.
+    /// Auxiliary space is O(n) because each map key holds a fixed-size count array.
+    /// Assumes lowercase English letters and at most 255 occurrences of any letter per string.
     pub fn group_anagrams_hash_table(strs: Vec<String>) -> Vec<Vec<String>> {
         let mut map: HashMap<[u8; 26], Vec<String>> = HashMap::new();
         for s in strs {
