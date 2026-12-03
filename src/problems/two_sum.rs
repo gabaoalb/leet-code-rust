@@ -21,7 +21,8 @@ impl Solution {
     /// Sorts the values with their original indices and scans inward from both ends.
     /// Advances the left pointer when the sum is too small and the right pointer when it is too large.
     ///
-    /// Worst-case time is O(n log n), where n is the number of elements.
+    /// Worst-case time is O(n log n) for sorting, followed by an O(n) scan.
+    /// Here, n is the number of elements.
     /// Auxiliary space is O(n) for the indexed values.
     pub fn two_sum_two_pointer(nums: Vec<i32>, target: i32) -> Vec<i32> {
         if nums.len() < 2 {
@@ -103,6 +104,7 @@ impl Solution {
 
     /// Scans the values once, looking up each complement before inserting the
     /// current value and index into the map.
+    /// This prevents the current element from matching itself.
     ///
     /// Expected time is O(n), where n is the number of elements.
     /// Auxiliary space is O(n) for the map.
