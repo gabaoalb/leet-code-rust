@@ -11,6 +11,7 @@ This repository contains solutions to various LeetCode problems implemented in R
 | 49 | [Group Anagrams](https://leetcode.com/problems/group-anagrams/) | Medium | [Code](src/problems/group_anagrams.rs) |
 | 121 | [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) | Easy | [Code](src/problems/best_time_to_buy_and_sell_stock.rs) |
 | 217 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) | Easy | [Code](src/problems/contains_duplicate.rs) |
+| 238 | [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/) | Medium | [Code](src/problems/product_of_array_except_self.rs) |
 | 271 | [Encode and Decode Strings](https://leetcode.com/problems/encode-and-decode-strings/) | Medium | [Code](src/problems/encode_and_decode_strings.rs) |
 | 242 | [Valid Anagram](https://leetcode.com/problems/valid-anagram/) | Easy | [Code](src/problems/valid_anagram.rs) |
 | 347 | [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/) | Medium | [Code](src/problems/top_k_frequent_elements.rs) |
