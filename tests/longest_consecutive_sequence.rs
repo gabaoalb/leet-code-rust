@@ -7,7 +7,7 @@ fn case1() {
     let expected = 4;
 
     // Act
-    let result = Solution::longest_consecutive_sorting(nums);
+    let result = Solution::longest_consecutive_hashmap(nums);
 
     // Assert
     assert_eq!(result, expected);
@@ -20,7 +20,7 @@ fn case2() {
     let expected = 9;
 
     // Act
-    let result = Solution::longest_consecutive_sorting(nums);
+    let result = Solution::longest_consecutive_hashmap(nums);
 
     // Assert
     assert_eq!(result, expected);
@@ -33,7 +33,7 @@ fn case3() {
     let expected = 3;
 
     // Act
-    let result = Solution::longest_consecutive_sorting(nums);
+    let result = Solution::longest_consecutive_hashmap(nums);
 
     // Assert
     assert_eq!(result, expected);
