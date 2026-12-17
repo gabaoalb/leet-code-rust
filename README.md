@@ -17,3 +17,4 @@ This repository contains solutions to various LeetCode problems implemented in R
 | 271 | [Encode and Decode Strings](https://leetcode.com/problems/encode-and-decode-strings/) | Medium | [Code](src/problems/encode_and_decode_strings.rs) |
 | 242 | [Valid Anagram](https://leetcode.com/problems/valid-anagram/) | Easy | [Code](src/problems/valid_anagram.rs) |
 | 347 | [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/) | Medium | [Code](src/problems/top_k_frequent_elements.rs) |
+| 704 | [Binary Search](https://leetcode.com/problems/binary-search/) | Easy | [Code (skeleton)](src/problems/binary_search.rs) |
