@@ -8,7 +8,8 @@ fn case_1() {
     let expected = vec![1, 2];
 
     // Act
-    let result = Solution::top_k_frequent_bucket_sort(nums.clone(), k);
+    let mut result = Solution::top_k_frequent_bucket_sort(nums.clone(), k);
+    result.sort_unstable();
 
     // Assert
     assert_eq!(result, expected);
@@ -22,7 +23,8 @@ fn case_2() {
     let expected = vec![1];
 
     // Act
-    let result = Solution::top_k_frequent_bucket_sort(nums.clone(), k);
+    let mut result = Solution::top_k_frequent_bucket_sort(nums.clone(), k);
+    result.sort_unstable();
 
     // Assert
     assert_eq!(result, expected);
@@ -36,7 +38,8 @@ fn case_3() {
     let expected = vec![1, 2];
 
     // Act
-    let result = Solution::top_k_frequent_bucket_sort(nums.clone(), k);
+    let mut result = Solution::top_k_frequent_bucket_sort(nums.clone(), k);
+    result.sort_unstable();
 
     // Assert
     assert_eq!(result, expected);

@@ -5,8 +5,12 @@ use std::collections::HashMap;
 pub struct Solution;
 
 impl Solution {
-    /// Ordena as frequências e corta os `k` primeiros.
-    /// Saída: frequência decrescente, desempate pelo menor elemento.
+    /// Counts occurrences in a map, sorts the distinct values by decreasing frequency,
+    /// and returns the first k values, breaking ties by the smaller value.
+    ///
+    /// Expected time is O(n + u log(u + 1)), where n is the number of elements
+    /// and u is the number of distinct values.
+    /// Auxiliary space is O(u) for the map and sorted entries.
     pub fn top_k_frequent(nums: Vec<i32>, k: i32) -> Vec<i32> {
         let freq_map: HashMap<i32, i32> = nums.iter().fold(HashMap::new(), |mut map, num| {
             *map.entry(*num).or_insert(0i32) += 1;
@@ -21,36 +25,34 @@ impl Solution {
             .collect()
     }
 
-    /// Min-heap de tamanho `k`.
-    /// Saída: frequência decrescente, desempate pelo menor elemento.
+    /// Counts occurrences in a map and maintains a min-heap of the k most frequent values.
+    /// Removes the least frequent entry whenever the heap exceeds k elements.
+    ///
+    /// Expected time is O(n + u log(k + 1)), where n is the number of elements
+    /// and u is the number of distinct values.
+    /// Auxiliary space is O(u + k) for the map and heap.
     pub fn top_k_frequent_min_heap(nums: Vec<i32>, k: i32) -> Vec<i32> {
         let freq_map: HashMap<i32, i32> = nums.iter().fold(HashMap::new(), |mut map, num| {
             *map.entry(*num).or_insert(0i32) += 1;
             map
         });
 
-        // `Reverse` aninhado no segundo campo: a heap é mínima pela frequência
-        // (para descartar o menos frequente), mas máxima pelo valor, de modo
-        // que um empate descarte o maior elemento e preserve o menor.
         let mut heap = BinaryHeap::new();
         for (&num, &freq) in &freq_map {
-            heap.push(Reverse((freq, Reverse(num))));
+            heap.push(Reverse((freq, num)));
             if heap.len() > k as usize {
                 heap.pop();
             }
         }
 
-        // `into_sorted_vec` emite os `Reverse` em ordem crescente, ou seja
-        // `(freq, Reverse(num))` decrescente: frequência maior primeiro e,
-        // no empate, `Reverse(num)` decrescente => `num` crescente.
-        heap.into_sorted_vec()
-            .into_iter()
-            .map(|Reverse((_, Reverse(num)))| num)
-            .collect()
+        heap.into_iter().map(|Reverse((_, num))| num).collect()
     }
 
-    /// Agrupa os elementos em buckets por frequência.
-    /// Saída: frequência decrescente, desempate pelo menor elemento.
+    /// Counts occurrences in a map and groups distinct values into buckets by frequency.
+    /// Traverses the buckets from highest to lowest frequency until k values are collected.
+    ///
+    /// Expected time is O(n), where n is the number of elements.
+    /// Auxiliary space is O(n) for the map and buckets.
     pub fn top_k_frequent_bucket_sort(nums: Vec<i32>, k: i32) -> Vec<i32> {
         let freq_map: HashMap<i32, i32> = nums.iter().fold(HashMap::new(), |mut map, &num| {
             *map.entry(num).or_insert(0) += 1;
@@ -64,7 +66,6 @@ impl Solution {
 
         let mut result = Vec::new();
         for bucket in buckets.iter_mut().rev() {
-            bucket.sort_unstable();
             for &num in bucket.iter() {
                 result.push(num);
                 if result.len() == k as usize {
