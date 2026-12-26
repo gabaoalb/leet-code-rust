@@ -44,7 +44,10 @@ impl Solution {
                 .iter()
                 .map(|&n| {
                     if n == 0 {
-                        nums.iter().filter(|&&n| n != 0).product()
+                        nums.iter()
+                            .filter(|&&n| n != 0)
+                            .map(|&n| n as i64)
+                            .product::<i64>() as i32
                     } else {
                         0
                     }
@@ -52,9 +55,11 @@ impl Solution {
                 .collect();
         }
 
-        let product: i32 = nums.iter().product();
+        let product: i64 = nums.iter().map(|&n| n as i64).product::<i64>();
 
-        nums.iter().map(|n| product / n).collect()
+        nums.iter()
+            .map(|n| (product / (*n as i64)) as i32)
+            .collect()
     }
 
     /// Stores the products strictly to the left and right of each index.
