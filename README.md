@@ -19,5 +19,6 @@ This repository contains solutions to various LeetCode problems implemented in R
 | 242 | [Valid Anagram](https://leetcode.com/problems/valid-anagram/) | ![Easy](https://img.shields.io/badge/Easy-008C7A?style=flat-square) | Arrays & Hashing | [Code](src/problems/valid_anagram.rs) |
 | 347 | [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/) | ![Medium](https://img.shields.io/badge/Medium-B77900?style=flat-square) | Arrays & Hashing | [Code](src/problems/top_k_frequent_elements.rs) |
 | 704 | [Binary Search](https://leetcode.com/problems/binary-search/) | ![Easy](https://img.shields.io/badge/Easy-008C7A?style=flat-square) | Binary Search | [Code](src/problems/binary_search.rs) |
+| 875 | [Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/) | ![Medium](https://img.shields.io/badge/Medium-B77900?style=flat-square) | Binary Search | [Code](src/problems/koko_eating_bananas.rs) |
 
 Categories follow the [NeetCode 150](https://neetcode.io/practice/practice/neetcode150) roadmap. A dash (—) identifies problems outside this list.
