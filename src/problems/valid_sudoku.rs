@@ -57,14 +57,14 @@ impl Solution {
         let mut cols: Vec<HashSet<u8>> = vec![HashSet::new(); 9];
         let mut blocks: Vec<HashSet<u8>> = vec![HashSet::new(); 9];
 
-        for i in 0..9 {
-            for j in 0..9 {
-                if board[i][j] != '.' {
-                    let num = board[i][j] as u8 - b'1';
+        for row in 0..9 {
+            for col in 0..9 {
+                if board[row][col] != '.' {
+                    let num = board[row][col] as u8 - b'1';
 
-                    if !rows[i].insert(num)
-                        || !cols[j].insert(num)
-                        || !blocks[(i / 3) * 3 + j / 3].insert(num)
+                    if !rows[row].insert(num)
+                        || !cols[col].insert(num)
+                        || !blocks[(row / 3) * 3 + col / 3].insert(num)
                     {
                         return false;
                     }
@@ -80,22 +80,22 @@ impl Solution {
         let mut cols = [0u16; 9];
         let mut blocks = [0u16; 9];
 
-        for i in 0..9 {
-            for j in 0..9 {
-                if board[i][j] != '.' {
-                    let num = (board[i][j] as u8 - b'1') as u16;
+        for row in 0..9 {
+            for col in 0..9 {
+                if board[row][col] != '.' {
+                    let num = (board[row][col] as u8 - b'1') as u16;
                     let mask = 1 << num;
 
-                    if (rows[i] & mask) != 0
-                        || (cols[j] & mask) != 0
-                        || (blocks[(i / 3) * 3 + j / 3] & mask) != 0
+                    if (rows[row] & mask) != 0
+                        || (cols[col] & mask) != 0
+                        || (blocks[(row / 3) * 3 + col / 3] & mask) != 0
                     {
                         return false;
                     }
 
-                    rows[i] |= mask;
-                    cols[j] |= mask;
-                    blocks[(i / 3) * 3 + j / 3] |= mask;
+                    rows[row] |= mask;
+                    cols[col] |= mask;
+                    blocks[(row / 3) * 3 + col / 3] |= mask;
                 }
             }
         }
